@@ -14,9 +14,10 @@ public class PetService {
         this.petRepository = petRepository;
     }
 
-    public String salvar(PetDTO dto){
+    public String salvarPet(PetDTO dto){
         Pet pet = new Pet(dto.getNome(),dto.getIdade(),
                 dto.getPorte(), dto.getTipo(), dto.getRaca());
+        petRepository.save(pet);
         return "Salvo com sucesso";
     }
 }
